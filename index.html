@@ -276,32 +276,17 @@
     <button class="tab-btn" id="tabHistorique" onclick="naviguer('Historique')"><span class="tab-icon">📊</span><span>Rapport</span></button>
     <button class="tab-btn" id="tabReglages" onclick="naviguer('Reglages')"><span class="tab-icon">⚙️</span><span>Réglages</span></button>
       </div>
-          <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyCE5hBBmQ2xwIaI35fX7H7bNpNZD05KMXk",
-      authDomain: "yambo-7b550" + ".firebaseapp.com",
-      databaseURL: "https://" + "yambo-7b550-default-rtdb" + ".firebaseio.com",
-      projectId: "yambo-7b550",
-      storageBucket: "yambo-7b550" + ".firebasestorage.app",
-      appId: "1:709570198399:android:2f921ed19cee4a5530b84a"
-    };
-
-    let dbRef = null;
-    if (typeof firebase !== "undefined") {
-      firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database();
-      firebase.auth().signInAnonymously().catch(() => {});
-    }
-
+         <script>
+    const DB_BASE = "https://" + "yambo-7b550-default-rtdb" + "about:sanitized";
     let currentTel = localStorage.getItem("yambo_tel") || "";
     let compteData = {};
     let stockList = [];
     let ventesJourList = [];
     let historiqueList = [];
 
-    if (currentTel && dbRef) { demarrerSession(currentTel); }
+    if (currentTel) { demarrerSession(currentTel); }
 
-    function connexionCompte() {
+    async function connexionCompte() {
       const tel = document.getElementById("loginTel").value.trim().replace(/\s+/g, "");
       const code = document.getElementById("loginCode").value.trim();
       const errBox = document.getElementById("loginError");
@@ -314,41 +299,36 @@
         return;
       }
 
-      if (typeof firebase === "undefined" || !dbRef) {
-        errBox.textContent = "Erreur : Le module Firebase n'a pas pu charger. Vérifiez votre connexion internet ou les 3 balises script.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
       btn.textContent = "Connexion en cours...";
       btn.disabled = true;
 
-      firebase.auth().signInAnonymously().catch(() => {}).finally(() => {
-        dbRef.ref("comptes/" + tel).once("value").then(snap => {
-          btn.textContent = "Se connecter";
-          btn.disabled = false;
+      try {
+        const res = await fetch(DB_BASE + tel + ".json");
+        const data = await res.json();
+        btn.textContent = "Se connecter";
+        btn.disabled = false;
 
-          if (!snap.exists()) {
-            errBox.textContent = "Aucun compte trouvé avec le numéro : " + tel;
-            errBox.classList.remove("hidden");
-            return;
-          }
-          const data = snap.val();
-          const codeValide = (data.code_abonnement || "").toString().trim();
-          if (codeValide.toLowerCase() !== code.toLowerCase()) {
-            errBox.textContent = "Code d'abonnement incorrect.";
-            errBox.classList.remove("hidden");
-            return;
-          }
-          localStorage.setItem("yambo_tel", tel);
-          demarrerSession(tel);
-        }).catch(e => {
-          btn.textContent = "Se connecter";
-          btn.disabled = false;
-          errBox.textContent = "Erreur Firebase : " + e.message;
+        if (!data || data.error) {
+          errBox.textContent = data && data.error ? "Accès refusé : " + data.error : "Aucun compte trouvé avec ce numéro.";
           errBox.classList.remove("hidden");
-        });
-      });
+          return;
+        }
+
+        const codeValide = (data.code_abonnement || "").toString().trim();
+        if (codeValide.toLowerCase() !== code.toLowerCase()) {
+          errBox.textContent = "Code d'abonnement incorrect.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        localStorage.setItem("yambo_tel", tel);
+        demarrerSession(tel);
+      } catch (e) {
+        btn.textContent = "Se connecter";
+        btn.disabled = false;
+        errBox.textContent = "Erreur réseau : " + e.message;
+        errBox.classList.remove("hidden");
+      }
     }
 
     function deconnexion() {
@@ -356,15 +336,13 @@
       location.reload();
     }
 
-    function demarrerSession(tel) {
-      currentTel = tel;
-      document.getElementById("screenLogin").classList.add("hidden");
-      document.getElementById("tabBar").classList.remove("hidden");
-      naviguer("Accueil");
-
-      dbRef.ref("comptes/" + tel).on("value", snap => {
-        if (!snap.exists()) return;
-        compteData = snap.val();
+    async function chargerDonneesCompte() {
+      if (!currentTel) return;
+      try {
+        const res = await fetch(DB_BASE + currentTel + ".json");
+        const data = await res.json();
+        if (!data || data.error) return;
+        compteData = data;
 
         const accesForce = (compteData.acces_force || "aucun").toString();
         const dateExp = Number(compteData.date_expiration || 0);
@@ -384,8 +362,8 @@
         }
 
         document.getElementById("reglageInfo").innerHTML =
-          `<b>Commerçant :</b> ${compteData.nom || tel}<br>` +
-          `<b>Téléphone :</b> ${tel}<br>` +
+          `<b>Commerçant :</b> ${compteData.nom || currentTel}<br>` +
+          `<b>Téléphone :</b> ${currentTel}<br>` +
           `<b>Boutique :</b> ${compteData.type_commerce || "Standard"}<br>` +
           `<b>Code d'abonnement :</b> ${compteData.code_abonnement || "-"}`;
 
@@ -394,8 +372,18 @@
         try { historiqueList = JSON.parse(compteData.historique_ventes_json || "[]"); } catch (e) { historiqueList = []; }
 
         rafraichirTout();
-      });
-    }    function rafraichirTout() {
+      } catch (e) {}
+    }
+
+    function demarrerSession(tel) {
+      currentTel = tel;
+      document.getElementById("screenLogin").classList.add("hidden");
+      document.getElementById("tabBar").classList.remove("hidden");
+      naviguer("Accueil");
+      chargerDonneesCompte();
+      setInterval(chargerDonneesCompte, 8000);
+    }
+         function rafraichirTout() {
       let totalQtePcs = 0, totalKg = 0, totalM = 0, totalCA = 0, totalBenef = 0;
       const divVentes = document.getElementById("listeVentesJour");
       divVentes.innerHTML = "";
@@ -515,6 +503,15 @@
       });
     }
 
+    async function sauvegarderFirebase(payload) {
+      await fetch(DB_BASE + currentTel + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      rafraichirTout();
+    }
+
     function ajouterProduitStock() {
       if (!compteData._estActif && stockList.length >= 2) {
         alert("Limite de 2 produits atteinte en mode essai/bloqué. Activez votre abonnement Yambo.");
@@ -533,7 +530,7 @@
         "Prix de vente": String(pv), "Quantite": String(qte), "Unite": unite
       });
 
-      dbRef.ref("comptes/" + currentTel + "/stock_json").set(JSON.stringify(stockList));
+      sauvegarderFirebase({ "stock_json": JSON.stringify(stockList) });
       document.getElementById("prodNom").value = "";
       document.getElementById("prodPA").value = "";
       document.getElementById("prodPV").value = "";
@@ -543,7 +540,7 @@
     function supprimerProduit(idx) {
       if (confirm("Supprimer ce produit du stock ?")) {
         stockList.splice(idx, 1);
-        dbRef.ref("comptes/" + currentTel + "/stock_json").set(JSON.stringify(stockList));
+        sauvegarderFirebase({ "stock_json": JSON.stringify(stockList) });
       }
     }
 
@@ -580,11 +577,11 @@
       ventesJourList.push(nouvelleVente);
       historiqueList.push(nouvelleVente);
 
-      const updates = {};
-      updates["stock_json"] = JSON.stringify(stockList);
-      updates["ventes_json"] = JSON.stringify(ventesJourList);
-      updates["historique_ventes_json"] = JSON.stringify(historiqueList);
-      dbRef.ref("comptes/" + currentTel).update(updates);
+      sauvegarderFirebase({
+        "stock_json": JSON.stringify(stockList),
+        "ventes_json": JSON.stringify(ventesJourList),
+        "historique_ventes_json": JSON.stringify(historiqueList)
+      });
       alert("Vente enregistrée !");
     }
 
@@ -599,13 +596,14 @@
         "Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Reglages": "Réglages"
       };
       document.getElementById("headerTitle").textContent = titres[ecran] || "Yambo";
-
-      const btnBack = document.getElementById("btnBack");
-      if (ecran === "Accueil") btnBack.classList.add("hidden");
-            
-            else btnBack.classList.remove("hidden");
+const btnBack = document.getElementById("btnBack");
+if (ecran === "Accueil") btnBack.classList.add("hidden");
+else btnBack.classList.remove("hidden");
 document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
 const tabActif = document.getElementById("tab" + ecran);
 if (tabActif) tabActif.classList.add("active");
-            }
+}
+
+           
+                                
             
