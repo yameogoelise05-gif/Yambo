@@ -8,83 +8,33 @@
   <meta name="apple-mobile-web-app-title" content="Yambo" />
   <meta name="theme-color" content="#3F51B5" />
   <title>Yambo - Gestion Boutique</title>
-
   <style>
     :root {
-      --header-bg: #3F51B5;
-      --card-blue: #1E88E5;
-      --card-blue-dark: #1565C0;
-      --bg: #F2F4F8;
-      --text: #1A1A1A;
-      --muted: #666666;
-      --success: #2E7D32;
-      --danger: #C62828;
-      --safe-top: env(safe-area-inset-top, 20px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --header-bg: #3F51B5; --card-blue: #1E88E5; --card-blue-dark: #1565C0;
+      --bg: #F2F4F8; --text: #1A1A1A; --muted: #666666;
+      --success: #2E7D32; --danger: #C62828;
+      --safe-top: env(safe-area-inset-top, 20px); --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: calc(80px + var(--safe-bottom)); }
-
-    /* Barre supérieure style Android Yambo */
-    .header {
-      background: var(--header-bg); color: #FFF;
-      padding: calc(14px + var(--safe-top)) 16px 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-    }
+    .header { background: var(--header-bg); color: #FFF; padding: calc(14px + var(--safe-top)) 16px 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     .header-left { display: flex; align-items: center; gap: 12px; }
     .btn-back { background: none; border: none; color: #FFF; font-size: 22px; font-weight: 700; padding: 0; cursor: pointer; }
     .header h1 { margin: 0; font-size: 20px; font-weight: 700; }
-    .badge-statut { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
-    .badge-actif { background: #2E7D32; color: #fff; }
-    .badge-bloque { background: #C62828; color: #fff; }
-
+    .badge-statut { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 700; color: #FFF; }
+    .badge-actif { background: #2E7D32; }
+    .badge-bloque { background: #C62828; }
+    .badge-essai { background: #EF6C00; }
     .container { padding: 14px; max-width: 500px; margin: 0 auto; }
-
-    /* Bannière Yambo, Votre application première */
-    .banner-yambo {
-      background: var(--card-blue); color: #FFF; border-radius: 10px;
-      padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
-      box-shadow: 0 3px 8px rgba(30, 136, 229, 0.25);
-    }
-    .banner-logo {
-      width: 46px; height: 46px; background: #FFF; color: var(--card-blue);
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      font-size: 24px; font-weight: 900; flex-shrink: 0;
-    }
+    .banner-yambo { background: var(--card-blue); color: #FFF; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 3px 8px rgba(30, 136, 229, 0.25); }
+    .banner-logo { width: 46px; height: 46px; background: #FFF; color: var(--card-blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex-shrink: 0; }
     .banner-text { font-size: 16px; font-weight: 700; line-height: 1.3; text-align: center; flex: 1; }
-
-    /* Grille 6 cartes bleues (Accueil Android) */
-    .menu-grid-6 {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-      background: #FFF; padding: 14px; border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .menu-tile {
-      background: var(--card-blue); color: #FFF; border-radius: 14px;
-      height: 145px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 10px;
-      position: relative; cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12); border: 2px solid #FFF;
-    }
+    .menu-grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #FFF; padding: 14px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .menu-tile { background: var(--card-blue); color: #FFF; border-radius: 14px; height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.12); border: 2px solid #FFF; }
     .menu-tile:active { transform: scale(0.97); background: var(--card-blue-dark); }
-    .tile-icon {
-      width: 44px; height: 44px; background: rgba(255,255,255,0.92);
-      color: #555; border-radius: 8px; display: flex; align-items: center;
-      justify-content: center; font-size: 22px;
-    }
+    .tile-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.92); color: #555; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
     .tile-label { font-size: 13.5px; font-weight: 800; color: #0D1B2A; text-align: center; }
-
-    /* Badge rouge notification Stock faible */
-    .badge-notif {
-      position: absolute; top: 8px; left: 8px;
-      background: #D32F2F; color: #FFF; font-size: 11px; font-weight: 800;
-      min-width: 22px; height: 22px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      border: 2px solid #FFF;
-    }
-
-    /* Cartes & Formulaires */
+    .badge-notif { position: absolute; top: 8px; left: 8px; background: #D32F2F; color: #FFF; font-size: 11px; font-weight: 800; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF; }
     .card { background: #FFF; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .kpi-box { background: #FFF; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
@@ -94,11 +44,10 @@
     .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--card-blue); color: #FFF; }
     .btn:active { opacity: 0.85; }
     .btn-success { background: var(--success); }
+    .btn-outline { background: #FFF; color: var(--card-blue); border: 2px solid var(--card-blue); margin-top: 10px; }
     .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .prod-card { background: #FFF; border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #EEE; }
     .list-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #FFF; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-
-    /* Barre inférieure à 4 onglets (Accueil, Tableau de bord, Rapport, Réglages) */
     .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; display: flex; justify-content: space-around; border-top: 1px solid #E0E0E0; padding: 8px 0 calc(8px + var(--safe-bottom)) 0; z-index: 100; }
     .tab-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .tab-btn.active { color: var(--card-blue); }
@@ -108,35 +57,18 @@
   </style>
 </head>
 <body>
-  <!-- EN-TÊTE -->
   <div class="header">
     <div class="header-left">
       <button id="btnBack" class="btn-back hidden" onclick="naviguer('Accueil')">←</button>
       <h1 id="headerTitle">Yambo</h1>
     </div>
-    <span id="badgeAbonnement" class="badge-statut hidden">Vérification...</span>
+    <span id="badgeAbonnement" class="badge-statut badge-essai" onclick="naviguer('Profil')">Mode Essai</span>
   </div>
 
-  <!-- 1. ÉCRAN CONNEXION -->
-  <div id="screenLogin" class="container">
-    <div class="banner-yambo">
-      <div class="banner-logo">❖</div>
-      <div class="banner-text">Yambo, Votre application première</div>
-    </div>
-    <div class="card">
-      <label><b>Numéro de téléphone</b></label>
-      <input type="tel" id="loginTel" placeholder="Ex: 54712644" />
-      <label><b>Code d'abonnement / Mot de passe</b></label>
-      <input type="text" id="loginCode" placeholder="Ex: yam3359" />
-      <div id="loginError" class="alert-box hidden"></div>
-      <button id="btnLoginSubmit" class="btn" onclick="connexionCompte()">Se connecter</button>
-    </div>
-  </div>
-
-  <!-- 2. ÉCRAN ACCUEIL (6 CARTES BLEUES) -->
-  <div id="screenAccueil" class="container hidden">
+  <!-- 1. ACCUEIL (6 CARTES BLEUES - OUVERT DIRECTEMENT SANS MOT DE PASSE) -->
+  <div id="screenAccueil" class="container">
     <div id="bannerBloque" class="alert-box hidden">
-      ⚠️ Accès bloqué ou expiré. Contactez l'admin Yambo pour renouveler (1500 F / 30 jours).
+      ⚠️ Votre compte est bloqué ou expiré. Contactez l'admin Yambo (1500 F / 30 jours) pour débloquer.
     </div>
     <div class="banner-yambo">
       <div class="banner-logo">❖</div>
@@ -171,7 +103,42 @@
     </div>
   </div>
 
-  <!-- 3. ÉCRAN TABLEAU DE BORD / MES VENTES -->
+  <!-- 2. PROFIL : CRÉER UN COMPTE OU SE CONNECTER -->
+  <div id="screenProfil" class="container hidden">
+    <div id="blocConnecte" class="card hidden">
+      <h3 style="margin-top:0;color:var(--success);">✅ Boutique synchronisée</h3>
+      <p id="reglageInfo" style="font-size:14px;line-height:1.7;"></p>
+      <button class="btn" style="background:var(--danger);margin-top:10px;" onclick="deconnexion()">Se déconnecter</button>
+    </div>
+
+    <div id="blocNonConnecte">
+      <div class="card">
+        <h3 style="margin-top:0;">Créer un nouveau compte boutique</h3>
+        <input type="text" id="regNom" placeholder="Nom du commerçant ou de la boutique" />
+        <input type="tel" id="regTel" placeholder="Numéro de téléphone (ex: 70123456)" />
+        <select id="regCommerce">
+          <option value="Boutique d'alimentation">Boutique d'alimentation</option>
+          <option value="Quincaillerie">Quincaillerie</option>
+          <option value="Boucherie & Poissonnerie">Boucherie & Poissonnerie</option>
+          <option value="Poissonnerie">Poissonnerie</option>
+          <option value="Boucherie">Boucherie</option>
+          <option value="Mercerie">Mercerie</option>
+        </select>
+        <div id="regError" class="alert-box hidden"></div>
+        <button id="btnRegSubmit" class="btn btn-success" onclick="creerCompte()">Créer mon compte</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Déjà inscrit ? Se connecter</h3>
+        <input type="tel" id="loginTel" placeholder="Numéro de téléphone" />
+        <input type="text" id="loginCode" placeholder="Code d'abonnement (ex: yam3359)" />
+        <div id="loginError" class="alert-box hidden"></div>
+        <button id="btnLoginSubmit" class="btn" onclick="connexionCompte()">Se connecter à mon compte</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MES VENTES / TABLEAU DE BORD -->
   <div id="screenDashboard" class="container hidden">
     <div class="kpi-grid">
       <div class="kpi-box"><div class="kpi-label">Ventes du jour</div><div class="kpi-val" id="kpiArticles">0 article(s)</div></div>
@@ -185,7 +152,7 @@
     </div>
   </div>
 
-  <!-- 4. ÉCRAN EFFECTUEZ UNE VENTE -->
+  <!-- 4. EFFECTUEZ UNE VENTE -->
   <div id="screenVente" class="container hidden">
     <div class="card">
       <h3 style="margin:0 0 10px 0;font-size:16px;">Sélectionnez un produit</h3>
@@ -193,7 +160,7 @@
     </div>
   </div>
 
-  <!-- 5. ÉCRAN MON STOCK -->
+  <!-- 5. MON STOCK -->
   <div id="screenStock" class="container hidden">
     <div class="card">
       <h3 style="margin:0 0 10px 0;font-size:16px;">Ajouter un produit</h3>
@@ -220,7 +187,7 @@
     </div>
   </div>
 
-  <!-- 6. ÉCRAN STOCK FAIBLE -->
+  <!-- 6. STOCK FAIBLE -->
   <div id="screenStockFaible" class="container hidden">
     <div class="card">
       <h3 style="margin:0 0 10px 0;font-size:16px;color:var(--danger);">Articles en alerte (≤ 5)</h3>
@@ -228,24 +195,24 @@
     </div>
   </div>
 
-  <!-- 7. ÉCRAN MA CAISSE -->
+  <!-- 7. MA CAISSE -->
   <div id="screenCaisse" class="container hidden">
     <div class="card">
       <h3 style="margin-top:0;font-size:16px;">Résumé de caisse du jour</h3>
-      <p style="font-size:14px;color:#555;">Recettes encaissées aujourd'hui : <b id="caisseTotalJour" style="color:var(--success);font-size:18px;">0 F</b></p>
-      <p style="font-size:14px;color:#555;">Bénéfice net estimé : <b id="caisseBenefJour" style="color:var(--card-blue);font-size:18px;">0 F</b></p>
+      <p style="font-size:14px;">Recettes encaissées aujourd'hui : <b id="caisseTotalJour" style="color:var(--success);font-size:18px;">0 F</b></p>
+      <p style="font-size:14px;">Bénéfice net estimé : <b id="caisseBenefJour" style="color:var(--card-blue);font-size:18px;">0 F</b></p>
     </div>
   </div>
 
-  <!-- 8. ÉCRAN FOURNISSEURS -->
+  <!-- 8. FOURNISSEURS -->
   <div id="screenFournisseurs" class="container hidden">
     <div class="card">
       <h3 style="margin-top:0;font-size:16px;">Mes fournisseurs</h3>
-      <p style="font-size:13px;color:#666;">Les fournisseurs enregistrés sur votre compte Android s'afficheront ici.</p>
+      <p style="font-size:13px;color:#666;">Gérez vos contacts fournisseurs et approvisionnements.</p>
     </div>
   </div>
 
-  <!-- 9. ÉCRAN RAPPORT / HISTORIQUE -->
+  <!-- 9. RAPPORT / HISTORIQUE -->
   <div id="screenHistorique" class="container hidden">
     <div class="card">
       <h3 style="margin:0 0 10px 0;font-size:16px;">Mes historiques</h3>
@@ -253,31 +220,87 @@
     </div>
   </div>
 
-  <!-- 10. ÉCRAN RÉGLAGES -->
-  <div id="screenReglages" class="container hidden">
-    <div class="card">
-      <h3 style="margin-top:0;font-size:16px;">Informations de la boutique</h3>
-      <p id="reglageInfo" style="font-size:14px;line-height:1.6;"></p>
-      <button class="btn" style="background:var(--danger);margin-top:10px;" onclick="deconnexion()">Se déconnecter</button>
-    </div>
-  </div>
-
-  <!-- BARRE INFÉRIEURE (4 ONGLETS ANDROID) -->
-  <div id="tabBar" class="tab-bar hidden">
+  <!-- BARRE INFÉRIEURE -->
+  <div id="tabBar" class="tab-bar">
     <button class="tab-btn active" id="tabAccueil" onclick="naviguer('Accueil')"><span class="tab-icon">🏠</span><span>Accueil</span></button>
     <button class="tab-btn" id="tabDashboard" onclick="naviguer('Dashboard')"><span class="tab-icon">⊞</span><span>Tableau de bord</span></button>
     <button class="tab-btn" id="tabHistorique" onclick="naviguer('Historique')"><span class="tab-icon">📊</span><span>Rapport</span></button>
-    <button class="tab-btn" id="tabReglages" onclick="naviguer('Reglages')"><span class="tab-icon">⚙️</span><span>Réglages</span></button>
-      </div>
-         <script>
-    const DB_BASE = "https://" + "yambo-7b550-default-rtdb" + "about:sanitized";
+    <button class="tab-btn" id="tabProfil" onclick="naviguer('Profil')"><span class="tab-icon">👤</span><span>Mon compte</span></button>
+          </div>
+    <script>
+    const DB_HOST = ["yambo-7b550", "default-rtdb", "firebaseio.com"].join("-");
+    const DB_URL = "https://" + DB_HOST.replace("-firebaseio.com", ".firebaseio.com") + "/comptes/";
+
     let currentTel = localStorage.getItem("yambo_tel") || "";
     let compteData = {};
-    let stockList = [];
-    let ventesJourList = [];
-    let historiqueList = [];
+    let stockList = JSON.parse(localStorage.getItem("yambo_local_stock") || "[]");
+    let ventesJourList = JSON.parse(localStorage.getItem("yambo_local_ventes") || "[]");
+    let historiqueList = JSON.parse(localStorage.getItem("yambo_local_hist") || "[]");
 
-    if (currentTel) { demarrerSession(currentTel); }
+    rafraichirTout();
+    if (currentTel) {
+      demarrerSession(currentTel);
+    }
+
+    async function creerCompte() {
+      const nom = document.getElementById("regNom").value.trim();
+      const tel = document.getElementById("regTel").value.trim().replace(/\s+/g, "");
+      const commerce = document.getElementById("regCommerce").value;
+      const errBox = document.getElementById("regError");
+      const btn = document.getElementById("btnRegSubmit");
+      errBox.classList.add("hidden");
+
+      if (!nom || tel.length < 8) {
+        errBox.textContent = "Entrez votre nom et un numéro valide (8 chiffres minimum).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      btn.textContent = "Création en cours...";
+      btn.disabled = true;
+
+      try {
+        const check = await fetch(DB_URL + tel + ".json");
+        const existant = await check.json();
+        if (existant && existant.telephone) {
+          btn.textContent = "Créer mon compte";
+          btn.disabled = false;
+          errBox.textContent = "Ce numéro a déjà un compte. Connectez-vous juste en dessous.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const codeGenere = "yam" + Math.floor(1000 + Math.random() * 9000);
+        const nouveauCompte = {
+          nom: nom,
+          telephone: tel,
+          type_commerce: commerce,
+          code_abonnement: codeGenere,
+          acces_force: "aucun",
+          date_expiration: 0,
+          stock_json: JSON.stringify(stockList),
+          ventes_json: JSON.stringify(ventesJourList),
+          historique_ventes_json: JSON.stringify(historiqueList)
+        };
+
+        await fetch(DB_URL + tel + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(nouveauCompte)
+        });
+
+        btn.textContent = "Créer mon compte";
+        btn.disabled = false;
+        alert("Compte créé avec succès !\nNotez bien votre code secret : " + codeGenere);
+        localStorage.setItem("yambo_tel", tel);
+        demarrerSession(tel);
+      } catch (e) {
+        btn.textContent = "Créer mon compte";
+        btn.disabled = false;
+        errBox.textContent = "Erreur réseau : " + e.message;
+        errBox.classList.remove("hidden");
+      }
+    }
 
     async function connexionCompte() {
       const tel = document.getElementById("loginTel").value.trim().replace(/\s+/g, "");
@@ -296,13 +319,13 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch(DB_BASE + tel + ".json");
+        const res = await fetch(DB_URL + tel + ".json");
         const data = await res.json();
-        btn.textContent = "Se connecter";
+        btn.textContent = "Se connecter à mon compte";
         btn.disabled = false;
 
         if (!data || data.error) {
-          errBox.textContent = data && data.error ? "Accès refusé : " + data.error : "Aucun compte trouvé avec ce numéro.";
+          errBox.textContent = data && data.error ? "Erreur Firebase : " + data.error : "Aucun compte trouvé avec le numéro : " + tel;
           errBox.classList.remove("hidden");
           return;
         }
@@ -317,7 +340,7 @@
         localStorage.setItem("yambo_tel", tel);
         demarrerSession(tel);
       } catch (e) {
-        btn.textContent = "Se connecter";
+        btn.textContent = "Se connecter à mon compte";
         btn.disabled = false;
         errBox.textContent = "Erreur réseau : " + e.message;
         errBox.classList.remove("hidden");
@@ -332,7 +355,7 @@
     async function chargerDonneesCompte() {
       if (!currentTel) return;
       try {
-        const res = await fetch(DB_BASE + currentTel + ".json");
+        const res = await fetch(DB_URL + currentTel + ".json");
         const data = await res.json();
         if (!data || data.error) return;
         compteData = data;
@@ -343,7 +366,7 @@
         compteData._estActif = estActif;
 
         const badge = document.getElementById("badgeAbonnement");
-        badge.classList.remove("hidden", "badge-actif", "badge-bloque");
+        badge.classList.remove("badge-essai", "badge-actif", "badge-bloque");
         if (estActif) {
           badge.textContent = "Actif";
           badge.classList.add("badge-actif");
@@ -354,11 +377,13 @@
           document.getElementById("bannerBloque").classList.remove("hidden");
         }
 
+        document.getElementById("blocNonConnecte").classList.add("hidden");
+        document.getElementById("blocConnecte").classList.remove("hidden");
         document.getElementById("reglageInfo").innerHTML =
           `<b>Commerçant :</b> ${compteData.nom || currentTel}<br>` +
           `<b>Téléphone :</b> ${currentTel}<br>` +
           `<b>Boutique :</b> ${compteData.type_commerce || "Standard"}<br>` +
-          `<b>Code d'abonnement :</b> ${compteData.code_abonnement || "-"}`;
+          `<b>Code secret :</b> ${compteData.code_abonnement || "-"}`;
 
         try { stockList = JSON.parse(compteData.stock_json || "[]"); } catch (e) { stockList = []; }
         try { ventesJourList = JSON.parse(compteData.ventes_json || "[]"); } catch (e) { ventesJourList = []; }
@@ -370,13 +395,12 @@
 
     function demarrerSession(tel) {
       currentTel = tel;
-      document.getElementById("screenLogin").classList.add("hidden");
-      document.getElementById("tabBar").classList.remove("hidden");
       naviguer("Accueil");
       chargerDonneesCompte();
       setInterval(chargerDonneesCompte, 8000);
     }
-         function rafraichirTout() {
+
+    function rafraichirTout() {
       let totalQtePcs = 0, totalKg = 0, totalM = 0, totalCA = 0, totalBenef = 0;
       const divVentes = document.getElementById("listeVentesJour");
       divVentes.innerHTML = "";
@@ -405,11 +429,7 @@
           totalQtePcs += qte;
         }
 
-        divVentes.innerHTML += `
-          <div class="list-row">
-            <div><b>${nom}</b><br><small style="color:#666;">${qte}${suffixe} • ${heure}</small></div>
-            <div style="font-weight:800;color:var(--card-blue);">${pv} F</div>
-          </div>`;
+        divVentes.innerHTML += `<div class="list-row"><div><b>${nom}</b><br><small style="color:#666;">${qte}${suffixe} • ${heure}</small></div><div style="font-weight:800;color:var(--card-blue);">${pv} F</div></div>`;
       });
 
       if (ventesJourList.length === 0) divVentes.innerHTML = "<p style='color:#666;font-size:13px;'>Aucune vente aujourd'hui.</p>";
@@ -441,154 +461,115 @@
         const unite = p["Unite"] || "Pièce";
         if (qte <= 5) {
           faibles++;
-          divAlertes.innerHTML += `
-            <div class="list-row" style="border-left:4px solid var(--danger);">
-              <div><b>${nom}</b><br><small style="color:var(--danger);">Reste : ${qte} (${unite})</small></div>
-              <span style="font-weight:700;">${pv} F</span>
-            </div>`;
-        }
-
-        divStock.innerHTML += `
-          <div class="list-row">
-            <div><b>${nom}</b><br><small style="color:#666;">Stock : ${qte} (${unite}) • PV : ${pv} F</small></div>
-            <button onclick="supprimerProduit(${idx})" style="background:#FFEBEE;color:#C62828;border:none;padding:6px 10px;border-radius:8px;font-weight:700;">Suppr.</button>
-          </div>`;
-
-        divGridVente.innerHTML += `
-          <div class="prod-card">
-            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${nom}</div>
-            <div style="color:var(--card-blue);font-weight:800;font-size:14px;margin-bottom:4px;">${pv} F</div>
-            <div style="font-size:11px;color:#666;margin-bottom:8px;">Dispo : ${qte} (${unite})</div>
-            <button class="btn" style="padding:8px;font-size:13px;" onclick="vendreProduit(${idx})">Vendre</button>
-          </div>`;
-      });
-
-      if (faibles === 0) divAlertes.innerHTML = "<p style='color:#666;font-size:13px;'>Aucun article en rupture.</p>";
-      document.getElementById("kpiStockFaible").textContent = faibles;
-
-      const badgeFaible = document.getElementById("badgeStockFaible");
-      if (faibles > 0) {
-        badgeFaible.textContent = faibles;
-        badgeFaible.classList.remove("hidden");
-      } else {
-        badgeFaible.classList.add("hidden");
-      }
-
-      const divHist = document.getElementById("listeHistorique");
-      divHist.innerHTML = "";
-      const joursMap = {};
-      historiqueList.forEach(h => {
-        const d = h["Date"] || "Inconnue";
-        if (!joursMap[d]) joursMap[d] = { pv: 0, benef: 0, count: 0 };
-        joursMap[d].pv += Math.round(parseFloat(h["Prix vente total"] || 0));
-        joursMap[d].benef += Math.round(parseFloat(h["Benefice"] || 0));
-        joursMap[d].count += parseFloat(h["Quantite sortie"] || 1);
-      });
-
-      Object.keys(joursMap).sort().reverse().forEach(dateKey => {
-        const j = joursMap[dateKey];
-        divHist.innerHTML += `
-          <div class="card" style="background:var(--card-blue);color:#fff;margin-bottom:10px;">
-            <div style="font-weight:700;margin-bottom:4px;">${dateKey}</div>
-            <div style="font-size:13px;">${Number(j.count.toFixed(3))} article(s) • Total : <b>${j.pv} F</b></div>
-            <div style="font-size:13px;">Bénéfice : <b>${j.benef} F</b></div>
-          </div>`;
-      });
-    }
-
-    async function sauvegarderFirebase(payload) {
-      await fetch(DB_BASE + currentTel + ".json", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      rafraichirTout();
-    }
-
-    function ajouterProduitStock() {
-      if (!compteData._estActif && stockList.length >= 2) {
-        alert("Limite de 2 produits atteinte en mode essai/bloqué. Activez votre abonnement Yambo.");
-        return;
-      }
-      const nom = document.getElementById("prodNom").value.trim();
-      const pa = parseFloat(document.getElementById("prodPA").value) || 0;
-      const pv = parseFloat(document.getElementById("prodPV").value) || 0;
-      const qte = parseFloat(document.getElementById("prodQte").value) || 0;
-      const unite = document.getElementById("prodUnite").value;
-
-      if (!nom || pv <= 0) { alert("Entrez au moins le nom et le prix de vente."); return; }
-
-      stockList.push({
-        "Nom du produit": nom, "Prix achat": String(pa),
-        "Prix de vente": String(pv), "Quantite": String(qte), "Unite": unite
-      });
-
-      sauvegarderFirebase({ "stock_json": JSON.stringify(stockList) });
-      document.getElementById("prodNom").value = "";
-      document.getElementById("prodPA").value = "";
-      document.getElementById("prodPV").value = "";
-      document.getElementById("prodQte").value = "";
-    }
-
-    function supprimerProduit(idx) {
-      if (confirm("Supprimer ce produit du stock ?")) {
-        stockList.splice(idx, 1);
-        sauvegarderFirebase({ "stock_json": JSON.stringify(stockList) });
-      }
-    }
-
-    function vendreProduit(idx) {
-      const prod = stockList[idx];
-      const qteDispo = parseFloat(prod["Quantite"] || 0);
-      const unite = prod["Unite"] || "Pièce";
-      const saisie = prompt(`Quantité à vendre pour ${prod["Nom du produit"]} (${unite}) :\nStock disponible : ${qteDispo}`, "1");
-      if (!saisie) return;
-
-      const qteVendue = parseFloat(saisie.replace(",", "."));
-      if (isNaN(qteVendue) || qteVendue <= 0) { alert("Quantité invalide."); return; }
-      if (qteVendue > qteDispo) { alert("Stock insuffisant !"); return; }
-
-      const puVente = parseFloat(prod["Prix de vente"] || 0);
-      const puAchat = parseFloat(prod["Prix achat"] || 0);
-      const totalPV = Math.round(puVente * qteVendue);
-      const totalPA = Math.round(puAchat * qteVendue);
-      const benefice = totalPV - totalPA;
-
-      const now = new Date();
-      const nouvelleVente = {
-        "Date": now.toISOString().split("T")[0],
-        "Heure de sortie": now.toTimeString().slice(0, 5),
-        "Nom du produit": prod["Nom du produit"],
-        "Quantite sortie": String(Number(qteVendue.toFixed(3))),
-        "Unite": unite,
-        "Prix achat total": String(totalPA),
-        "Prix vente total": String(totalPV),
-        "Benefice": String(benefice)
-      };
-
-      prod["Quantite"] = String(Number((qteDispo - qteVendue).toFixed(3)));
-      ventesJourList.push(nouvelleVente);
-      historiqueList.push(nouvelleVente);
-
-      sauvegarderFirebase({
-        "stock_json": JSON.stringify(stockList),
-        "ventes_json": JSON.stringify(ventesJourList),
-        "historique_ventes_json": JSON.stringify(historiqueList)
-      });
-      alert("Vente enregistrée !");
-    }
-
-    function naviguer(ecran) {
-      const ecrans = ["Accueil", "Dashboard", "Vente", "Stock", "StockFaible", "Caisse", "Fournisseurs", "Historique", "Reglages"];
-      ecrans.forEach(s => document.getElementById("screen" + s).classList.add("hidden"));
-      document.getElementById("screen" + ecran).classList.remove("hidden");
-
-      const titres = {
-        "Accueil": "Yambo", "Dashboard": "Tableau de bord", "Vente": "Effectuez une vente",
-        "Stock": "Mon stock", "StockFaible": "Stock faible", "Caisse": "Ma caisse",
-        "Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Reglages": "Réglages"
-      };
-      document.getElementById("headerTitle").textContent = titres[ecran] || "Yambo";
+      divAlertes.innerHTML += <div class="list-row" style="border-left:4px solid var(--danger);"><div><b>${nom}</b><br><small style="color:var(--danger);">Reste : ${qte} (${unite})</small></div><span style="font-weight:700;">${pv} F</span></div>;
+}
+divStock.innerHTML += <div class="list-row"><div><b>${nom}</b><br><small style="color:#666;">Stock : ${qte} (${unite}) • PV : ${pv} F</small></div><button onclick="supprimerProduit(${idx})" style="background:#FFEBEE;color:#C62828;border:none;padding:6px 10px;border-radius:8px;font-weight:700;">Suppr.</button></div>;
+divGridVente.innerHTML += <div class="prod-card"><div style="font-weight:700;font-size:14px;margin-bottom:4px;">${nom}</div><div style="color:var(--card-blue);font-weight:800;font-size:14px;margin-bottom:4px;">${pv} F</div><div style="font-size:11px;color:#666;margin-bottom:8px;">Dispo : ${qte} (${unite})</div><button class="btn" style="padding:8px;font-size:13px;" onclick="vendreProduit(${idx})">Vendre</button></div>;
+});
+if (faibles === 0) divAlertes.innerHTML = "Aucun article en rupture.";
+document.getElementById("kpiStockFaible").textContent = faibles;
+const badgeFaible = document.getElementById("badgeStockFaible");
+if (faibles > 0) { badgeFaible.textContent = faibles; badgeFaible.classList.remove("hidden"); }
+else { badgeFaible.classList.add("hidden"); }
+const divHist = document.getElementById("listeHistorique");
+divHist.innerHTML = "";
+const joursMap = {};
+historiqueList.forEach(h => {
+const d = h["Date"] || "Inconnue";
+if (!joursMap[d]) joursMap[d] = { pv: 0, benef: 0, count: 0 };
+joursMap[d].pv += Math.round(parseFloat(h["Prix vente total"] || 0));
+joursMap[d].benef += Math.round(parseFloat(h["Benefice"] || 0));
+joursMap[d].count += parseFloat(h["Quantite sortie"] || 1);
+});
+Object.keys(joursMap).sort().reverse().forEach(dateKey => {
+const j = joursMap[dateKey];
+divHist.innerHTML += <div class="card" style="background:var(--card-blue);color:#fff;margin-bottom:10px;"><div style="font-weight:700;margin-bottom:4px;">${dateKey}</div><div style="font-size:13px;">${Number(j.count.toFixed(3))} article(s) • Total : <b>${j.pv} F</b></div><div style="font-size:13px;">Bénéfice : <b>${j.benef} F</b></div></div>;
+});
+}
+async function sauvegarderDonnees(payload) {
+localStorage.setItem("yambo_local_stock", JSON.stringify(stockList));
+localStorage.setItem("yambo_local_ventes", JSON.stringify(ventesJourList));
+localStorage.setItem("yambo_local_hist", JSON.stringify(historiqueList));
+rafraichirTout();
+if (currentTel) {
+await fetch(DB_URL + currentTel + ".json", {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(payload)
+});
+}
+}
+function ajouterProduitStock() {
+const estDebloque = currentTel && compteData._estActif;
+if (!estDebloque && stockList.length >= 2) {
+alert("Limite de 2 produits atteinte en mode essai ! Créez un compte et activez votre abonnement Yambo (1500 F) dans 'Mon compte'.");
+naviguer("Profil");
+return;
+}
+const nom = document.getElementById("prodNom").value.trim();
+const pa = parseFloat(document.getElementById("prodPA").value) || 0;
+const pv = parseFloat(document.getElementById("prodPV").value) || 0;
+const qte = parseFloat(document.getElementById("prodQte").value) || 0;
+const unite = document.getElementById("prodUnite").value;
+if (!nom || pv <= 0) { alert("Entrez au moins le nom et le prix de vente."); return; }
+stockList.push({ "Nom du produit": nom, "Prix achat": String(pa), "Prix de vente": String(pv), "Quantite": String(qte), "Unite": unite });
+sauvegarderDonnees({ "stock_json": JSON.stringify(stockList) });
+document.getElementById("prodNom").value = "";
+document.getElementById("prodPA").value = "";
+document.getElementById("prodPV").value = "";
+document.getElementById("prodQte").value = "";
+}
+function supprimerProduit(idx) {
+if (confirm("Supprimer ce produit du stock ?")) {
+stockList.splice(idx, 1);
+sauvegarderDonnees({ "stock_json": JSON.stringify(stockList) });
+}
+}
+function vendreProduit(idx) {
+const prod = stockList[idx];
+const qteDispo = parseFloat(prod["Quantite"] || 0);
+const unite = prod["Unite"] || "Pièce";
+const saisie = prompt(Quantité à vendre pour ${prod["Nom du produit"]} (${unite}) :\nStock disponible : ${qteDispo}, "1");
+if (!saisie) return;
+const qteVendue = parseFloat(saisie.replace(",", "."));
+if (isNaN(qteVendue) || qteVendue <= 0) { alert("Quantité invalide."); return; }
+if (qteVendue > qteDispo) { alert("Stock insuffisant !"); return; }
+const puVente = parseFloat(prod["Prix de vente"] || 0);
+const puAchat = parseFloat(prod["Prix achat"] || 0);
+const totalPV = Math.round(puVente * qteVendue);
+const totalPA = Math.round(puAchat * qteVendue);
+const benefice = totalPV - totalPA;
+const now = new Date();
+const nouvelleVente = {
+"Date": now.toISOString().split("T")[0],
+"Heure de sortie": now.toTimeString().slice(0, 5),
+"Nom du produit": prod["Nom du produit"],
+"Quantite sortie": String(Number(qteVendue.toFixed(3))),
+"Unite": unite,
+"Prix achat total": String(totalPA),
+"Prix vente total": String(totalPV),
+"Benefice": String(benefice)
+};
+prod["Quantite"] = String(Number((qteDispo - qteVendue).toFixed(3)));
+ventesJourList.push(nouvelleVente);
+historiqueList.push(nouvelleVente);
+sauvegarderDonnees({
+"stock_json": JSON.stringify(stockList),
+"ventes_json": JSON.stringify(ventesJourList),
+"historique_ventes_json": JSON.stringify(historiqueList)
+});
+alert("Vente enregistrée !");
+}
+function naviguer(ecran) {
+const ecrans = ["Accueil", "Dashboard", "Vente", "Stock", "StockFaible", "Caisse", "Fournisseurs", "Historique", "Profil"];
+ecrans.forEach(s => document.getElementById("screen" + s).classList.add("hidden"));
+document.getElementById("screen" + ecran).classList.remove("hidden");
+const titres = {
+"Accueil": "Yambo", "Dashboard": "Tableau de bord", "Vente": "Effectuez une vente",
+"Stock": "Mon stock", "StockFaible": "Stock faible", "Caisse": "Ma caisse",
+"Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Profil": "Mon compte"
+};
+document.getElementById("headerTitle").textContent = titres[ecran] || "Yambo";
 const btnBack = document.getElementById("btnBack");
 if (ecran === "Accueil") btnBack.classList.add("hidden");
 else btnBack.classList.remove("hidden");
@@ -597,6 +578,5 @@ const tabActif = document.getElementById("tab" + ecran);
 if (tabActif) tabActif.classList.add("active");
 }
 
-           
-                                
-            
+
+
