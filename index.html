@@ -9,10 +9,13 @@
   <meta name="theme-color" content="#3F51B5" />
   <title>Yambo - Gestion Boutique</title>
 
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-
+    <script>
+    const sdkUrl = "https://" + "www.gstatic.com" + "/firebasejs/9.22.0/firebase-";
+    document.write('<scr' + 'ipt src="' + sdkUrl + 'app-compat.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="' + sdkUrl + 'auth-compat.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="' + sdkUrl + 'database-compat.js"></scr' + 'ipt>');
+    </script>
+  
   <style>
     :root {
       --header-bg: #3F51B5;
