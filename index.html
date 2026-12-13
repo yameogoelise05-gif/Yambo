@@ -225,8 +225,8 @@
     <button class="tab-btn active" id="tabAccueil" onclick="naviguer('Accueil')"><span class="tab-icon">🏠</span><span>Accueil</span></button>
     <button class="tab-btn" id="tabDashboard" onclick="naviguer('Dashboard')"><span class="tab-icon">⊞</span><span>Tableau de bord</span></button>
     <button class="tab-btn" id="tabHistorique" onclick="naviguer('Historique')"><span class="tab-icon">📊</span><span>Rapport</span></button>
-    <button class="tab-btn" id="tabProfil" onclick="naviguer('Profil')"><span class="tab-icon">👤</span><span>Mon compte</span></button>
-          </div>
+    <button class="tab-btn" id="tabProfil" onclick="naviguer('Profil')"><span class="tab-icon" style="filter:grayscale(100%);">⚙️</span><span>Réglages</span></button>
+     </div>
     <script>
     const DB_HOST = ["yambo-7b550", "default-rtdb", "firebaseio.com"].join("-");
     const DB_URL = "https://" + DB_HOST.replace("-firebaseio.com", ".firebaseio.com") + "/comptes/";
@@ -567,7 +567,7 @@ document.getElementById("screen" + ecran).classList.remove("hidden");
 const titres = {
 "Accueil": "Yambo", "Dashboard": "Tableau de bord", "Vente": "Effectuez une vente",
 "Stock": "Mon stock", "StockFaible": "Stock faible", "Caisse": "Ma caisse",
-"Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Profil": "Mon compte"
+"Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Profil": "Réglages"
 };
 document.getElementById("headerTitle").textContent = titres[ecran] || "Yambo";
 const btnBack = document.getElementById("btnBack");
@@ -577,6 +577,9 @@ document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"))
 const tabActif = document.getElementById("tab" + ecran);
 if (tabActif) tabActif.classList.add("active");
 }
+</script>
+</body>
+</html>
 
 
 
