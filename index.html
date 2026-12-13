@@ -15,7 +15,7 @@
       --success: #2E7D32; --danger: #C62828;
       --safe-top: env(safe-area-inset-top, 20px); --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent;user-select: none; -webkit-user-select: none; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: calc(80px + var(--safe-bottom)); }
     .header { background: var(--header-bg); color: #FFF; padding: calc(14px + var(--safe-top)) 16px 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
     .header-left { display: flex; align-items: center; gap: 12px; }
@@ -540,7 +540,7 @@ const totalPA = Math.round(puAchat * qteVendue);
 const benefice = totalPV - totalPA;
 const now = new Date();
 const nouvelleVente = {
-"Date": now.toISOString().split("T")[0],
+"Date": now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0"),
 "Heure de sortie": now.toTimeString().slice(0, 5),
 "Nom du produit": prod["Nom du produit"],
 "Quantite sortie": String(Number(qteVendue.toFixed(3))),
