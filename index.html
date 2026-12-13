@@ -82,38 +82,121 @@
     </div>
   </div>
 
+  <!-- ÉCRAN RÉGLAGES (Image 5) -->
   <div id="screenProfil" class="container hidden">
-    <div id="blocConnecte" class="card hidden">
-      <h3 style="margin-top:0;color:var(--success);">✅ Boutique synchronisée</h3>
-      <p id="reglageInfo" style="font-size:14px;line-height:1.7;"></p>
-      <button class="btn" style="background:var(--danger);margin-top:10px;" onclick="deconnexion()">Se déconnecter</button>
-    </div>
-    <div id="blocNonConnecte">
-      <div class="card">
-        <h3 style="margin-top:0;">Créer un nouveau compte boutique</h3>
-        <input type="text" id="regNom" placeholder="Nom du commerçant ou de la boutique" />
-        <input type="tel" id="regTel" placeholder="Numéro de téléphone (ex: 70123456)" />
-        <select id="regCommerce">
-          <option value="Boutique d'alimentation">Boutique d'alimentation</option>
-          <option value="Quincaillerie">Quincaillerie</option>
-          <option value="Boucherie & Poissonnerie">Boucherie & Poissonnerie</option>
-          <option value="Poissonnerie">Poissonnerie</option>
-          <option value="Boucherie">Boucherie</option>
-          <option value="Mercerie">Mercerie</option>
-        </select>
-        <div id="regError" class="alert-box hidden"></div>
-        <button id="btnRegSubmit" class="btn btn-success" onclick="creerCompte()">Créer mon compte</button>
+    <button onclick="naviguer('Accueil')" style="background:#E0E0E0;border:none;padding:8px 16px;font-weight:800;margin-bottom:14px;border-radius:4px;">RETOUR</button>
+
+    <div class="list-row" style="padding:14px;cursor:pointer;" onclick="naviguer('MonCompte')">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;background:#90CAF9;display:flex;align-items:center;justify-content:center;font-size:20px;filter:grayscale(100%);">👤</div>
+        <b>Mon compte</b>
       </div>
-      <div class="card">
-        <h3 style="margin-top:0;">Déjà inscrit ? Se connecter</h3>
-        <input type="tel" id="loginTel" placeholder="Numéro de téléphone" />
-        <input type="text" id="loginCode" placeholder="Code d'abonnement (ex: yam3359)" />
-        <div id="loginError" class="alert-box hidden"></div>
-        <button id="btnLoginSubmit" class="btn" onclick="connexionCompte()">Se connecter à mon compte</button>
+    </div>
+
+    <div class="list-row" style="padding:14px;cursor:pointer;" onclick="naviguer('MaBoutique')">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;background:#90CAF9;display:flex;align-items:center;justify-content:center;font-size:20px;filter:grayscale(100%);">🏪</div>
+        <b>Ma boutique</b>
+      </div>
+    </div>
+
+    <div class="list-row" style="padding:14px;cursor:pointer;" onclick="alert('Assistance Yambo Bobo-Dioulasso : Contactez le support sur WhatsApp pour toute aide ou renouvellement (1500 F / 30 jours).')">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;background:#90CAF9;display:flex;align-items:center;justify-content:center;font-size:20px;filter:grayscale(100%);">🛟</div>
+        <b>Aide et assistance</b>
+      </div>
+    </div>
+
+    <div class="list-row" style="padding:14px;cursor:pointer;" onclick="verifierStatutAbonnementAlert()">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;background:#90CAF9;display:flex;align-items:center;justify-content:center;font-size:20px;filter:grayscale(100%);">🎂</div>
+        <b>Abonnement</b>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;font-size:90px;">🧺</div>
+  </div>
+
+  <!-- ÉCRAN MON COMPTE / PROFIL (Images 6, 7, 8) -->
+  <div id="screenMonCompte" class="container hidden">
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <button onclick="naviguer('Profil')" style="background:#E0E0E0;border:none;padding:8px 14px;font-weight:800;border-radius:4px;">RETOUR</button>
+      <button id="btnOuvrirModalLogin" onclick="ouvrirModalConnexion()" style="background:#E0E0E0;color:#C62828;border:none;padding:8px 12px;font-weight:700;font-size:12px;border-radius:4px;flex:1;">SE CONNECTER À UN COMPTE EXISTANT</button>
+    </div>
+
+    <!-- Formulaire Création / Modification Profil -->
+    <div style="border:3px solid #2196F3;border-radius:12px;padding:18px;text-align:center;background:#FFF;margin-bottom:14px;">
+      <div style="width:54px;height:54px;background:#2196F3;color:#FFF;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;border-radius:6px;">❖</div>
+    </div>
+
+    <h3 id="titreProfilMode" style="text-align:center;margin:10px 0;">Informations personnelles</h3>
+
+    <label><b>Nom</b></label>
+    <div style="border:3px solid #2196F3;border-radius:10px;padding:4px 10px;background:#FFF;margin-bottom:12px;">
+      <input type="text" id="regNom" placeholder="Votre nom complet" style="border:none;margin:0;background:transparent;" />
+    </div>
+
+    <label><b>Numéro de téléphone</b></label>
+    <div style="border:3px solid #2196F3;border-radius:10px;padding:4px 10px;background:#FFF;margin-bottom:14px;">
+      <input type="tel" id="regTel" placeholder="Ex: 54712644" style="border:none;margin:0;background:transparent;" />
+    </div>
+
+    <div id="regError" class="alert-box hidden"></div>
+
+    <div style="border:3px solid #2196F3;border-radius:12px;padding:6px;background:#FFF;margin-bottom:12px;">
+      <button id="btnValiderProfil" class="btn" style="background:#2196F3;font-size:16px;" onclick="creerOuModifierCompte()">VALIDEZ</button>
+    </div>
+
+    <div id="zoneActionsConnecte" class="hidden">
+      <div style="border:3px solid #2196F3;border-radius:12px;padding:8px;background:#FFF;display:flex;gap:8px;margin-bottom:10px;">
+        <button onclick="partagerBoutique()" style="flex:1;background:#E0E0E0;border:none;padding:10px;font-weight:800;font-size:11px;border-radius:4px;">PARTAGER MA BOUTIQUE</button>
+        <button onclick="ouvrirModalConnexion()" style="flex:1;background:#F5F5F5;color:#2196F3;border:none;padding:10px;font-weight:800;font-size:11px;border-radius:4px;">SE CONNECTER À UNE BOUTIQUE</button>
+      </div>
+      <button onclick="deconnexion()" style="width:100%;background:#FFEBEE;color:#C62828;border:none;padding:10px;font-weight:700;border-radius:8px;">Se déconnecter</button>
+    </div>
+  </div>
+
+  <!-- FENÊTRE MODALE DE CONNEXION (Image 8) -->
+  <div id="modalConnexion" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#FFF;border-radius:6px;padding:20px;width:100%;max-width:360px;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+      <h3 style="margin-top:0;font-size:18px;">Se connecter à mon compte</h3>
+      <p style="font-size:13px;color:#555;margin-bottom:14px;">Entrez votre numéro de téléphone et votre mot de passe (ou code d'abonnement) :</p>
+      <input type="tel" id="loginTel" placeholder="Numéro de téléphone" style="border:none;border-bottom:2px solid #2196F3;border-radius:0;background:transparent;" />
+      <input type="text" id="loginCode" placeholder="Mot de passe ou Code" style="border:none;border-bottom:2px solid #2196F3;border-radius:0;background:transparent;" />
+      <div id="loginError" class="alert-box hidden"></div>
+      <div style="display:flex;justify-content:flex-end;gap:18px;margin-top:16px;">
+        <button onclick="fermerModalConnexion()" style="background:none;border:none;color:#2196F3;font-weight:700;font-size:14px;">ANNULER</button>
+        <button id="btnLoginSubmit" onclick="connexionCompte()" style="background:none;border:none;color:#2196F3;font-weight:800;font-size:14px;">SE CONNECTER</button>
       </div>
     </div>
   </div>
-    <div id="screenDashboard" class="container hidden">
+
+  <!-- ÉCRAN MA BOUTIQUE (Image 3 nouvelle série) -->
+  <div id="screenMaBoutique" class="container hidden">
+    <h3 style="text-align:center;margin-top:4px;">Bienvenue sur votre boutique virtuelle</h3>
+    <div style="background:#2196F3;color:#FFF;padding:16px;text-align:center;border-radius:4px;margin-bottom:16px;">
+      <div style="font-size:14px;margin-bottom:10px;">Remplissez les informations sur votre boutique</div>
+      <div style="width:46px;height:46px;background:#FFF;color:#757575;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;">❖</div>
+    </div>
+    <label><b>Nom de la boutique</b></label>
+    <input type="text" id="boutiqueNom" placeholder="Entrez le nom de votre boutique" style="background:#2196F3;color:#FFF;border:none;border-radius:4px;" />
+    <label><b>Type de commerce</b></label>
+    <select id="regCommerce" style="border:2px solid #2196F3;border-radius:4px;background:#FFF;">
+      <option value="Boutique alimentation">Boutique alimentation</option>
+      <option value="Quincaillerie">Quincaillerie</option>
+      <option value="Boutique de vêtements">Boutique de vêtements</option>
+      <option value="Salon de coiffure">Salon de coiffure</option>
+      <option value="Maquis">Maquis</option>
+      <option value="Mercerie">Mercerie</option>
+      <option value="Boucherie">Boucherie</option>
+      <option value="Poissonnerie">Poissonnerie</option>
+      <option value="Boutique d'électronique">Boutique d'électronique</option>
+    </select>
+    <label><b>Heure de fermeture automatique</b></label>
+    <input type="time" id="boutiqueHeure" value="22:00" style="background:#2196F3;color:#FFF;border:none;border-radius:4px;" />
+    <button class="btn" style="background:#2196F3;margin-top:10px;" onclick="sauvegarderMaBoutique()">ENREGISTRER MA BOUTIQUE</button>
+  </div>
+  <div id="screenDashboard" class="container hidden">
     <div class="kpi-grid">
       <div class="kpi-box"><div class="kpi-label">Ventes du jour</div><div class="kpi-val" id="kpiArticles">0 article(s)</div></div>
       <div class="kpi-box"><div class="kpi-label">Chiffre du jour</div><div class="kpi-val" id="kpiChiffre">0 F</div></div>
@@ -188,13 +271,14 @@
     if (currentTel) { demarrerSession(currentTel); }
 
     function naviguer(ecran) {
-      const ecrans = ["Accueil", "Dashboard", "Vente", "Stock", "StockFaible", "Caisse", "Fournisseurs", "Historique", "Profil"];
+     const ecrans = ["Accueil", "Dashboard", "Vente", "Stock", "StockFaible", "Caisse", "Fournisseurs", "Historique", "Profil", "MonCompte", "MaBoutique"];
       ecrans.forEach(s => document.getElementById("screen" + s).classList.add("hidden"));
       document.getElementById("screen" + ecran).classList.remove("hidden");
       const titres = {
         "Accueil": "Yambo", "Dashboard": "Tableau de bord", "Vente": "Effectuez une vente",
         "Stock": "Mon stock", "StockFaible": "Stock faible", "Caisse": "Ma caisse",
-        "Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Profil": "Réglages"
+        "Fournisseurs": "Fournisseurs", "Historique": "Rapport & Historique", "Profil": "Réglages",
+        "MonCompte": "Mon compte", "MaBoutique": "Ma boutique"
       };
       document.getElementById("headerTitle").textContent = titres[ecran] || "Yambo";
       const btnBack = document.getElementById("btnBack");
@@ -343,6 +427,24 @@
       const divVentes = document.getElementById("listeVentesJour");
       divVentes.innerHTML = "";
       const typeCom = (compteData.type_commerce || "").toLowerCase();
+       // Gestion automatique de l'affichage Vitrine vs Grille 6 cartes
+      const estVitrine = typeCom.includes("maquis")
+                      || typeCom.includes("coiffure")
+                      || typeCom.includes("électronique") || typeCom.includes("electronique")
+                      || typeCom.includes("poisson")
+                      || typeCom.includes("boucherie");
+
+      const zoneVitrine = document.getElementById("zoneVitrine");
+      const grille6 = document.querySelector(".menu-grid-6");
+
+      if (estVitrine && stockList.length > 0) {
+        if (zoneVitrine) zoneVitrine.classList.remove("hidden");
+        if (grille6) grille6.classList.add("hidden");
+        lancerCarrouselVitrine();
+      } else {
+        if (zoneVitrine) zoneVitrine.classList.add("hidden");
+        if (grille6) grille6.classList.remove("hidden");
+      }
       const estDetail = typeCom.includes("poisson") || typeCom.includes("boucherie") || typeCom.includes("mercerie") || typeCom.includes("quincaillerie");
 
       ventesJourList.slice().reverse().forEach(v => {
@@ -412,7 +514,41 @@
         divHist.innerHTML += `<div class="card" style="background:var(--card-blue);color:#fff;margin-bottom:10px;"><div style="font-weight:700;margin-bottom:4px;">${dateKey}</div><div style="font-size:13px;">${Number(j.count.toFixed(3))} article(s) • Total : <b>${j.pv} F</b></div><div style="font-size:13px;">Bénéfice : <b>${j.benef} F</b></div></div>`;
       });
       }
-         async function sauvegarderDonnees(payload) {
+           let indexVitrine = 0;
+    let timerVitrine = null;
+
+    function afficherSlideVitrine() {
+      if (!stockList || stockList.length === 0) return;
+      if (indexVitrine >= stockList.length) indexVitrine = 0;
+      const p = stockList[indexVitrine];
+
+      const imgEl = document.getElementById("vitrineImg");
+      const imgData = (p["Image du produit"] || "").toString().trim();
+      if (imgData.startsWith("data:image") || imgData.startsWith("http")) {
+        imgEl.src = imgData;
+      } else if (imgData.length > 100) {
+        imgEl.src = "data:image/jpeg;base64," + imgData;
+      } else {
+        imgEl.src = "https://flaticon.com";
+      }
+
+      document.getElementById("vitrineNom").textContent = p["Nom du produit"] || "Article";
+      document.getElementById("vitrineInfos").textContent =
+        "Prix : " + (p["Prix de vente"] || "0") + " FCFA  •  En stock : " + (p["Quantite"] || "0");
+      document.getElementById("vitrineCompteur").textContent =
+        "Article " + (indexVitrine + 1) + " / " + stockList.length + " (défilement automatique)";
+    }
+
+    function lancerCarrouselVitrine() {
+      afficherSlideVitrine();
+      if (!timerVitrine) {
+        timerVitrine = setInterval(() => {
+          indexVitrine = (indexVitrine + 1) % Math.max(1, stockList.length);
+          afficherSlideVitrine();
+        }, 3000);
+      }
+    }
+      async function sauvegarderDonnees(payload) {
       localStorage.setItem("yambo_local_stock", JSON.stringify(stockList));
       localStorage.setItem("yambo_local_ventes", JSON.stringify(ventesJourList));
       localStorage.setItem("yambo_local_hist", JSON.stringify(historiqueList));
